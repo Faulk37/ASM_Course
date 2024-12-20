@@ -1,4 +1,4 @@
-section .data
+section .data                               ; .data is used to store our variables and string values
 
     hello db 'Hello world!', 0              ; Null-terminated string (we reset with the 0 or end) - var data-bytes 'string' exit
 
