@@ -19,7 +19,7 @@ section .bss                                            ; .bss is for size and m
 
 section .text
 
-    global main
+    global main                                         ; must be within the .text block when create exec file with GCC
 
 main:
 
