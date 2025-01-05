@@ -3,7 +3,7 @@
 
 
         global  main
-        extern  puts
+        extern  puts                                    ; INTELL allows the global directive outside of the .text block (linux - must be inside)
 
 section .text
 

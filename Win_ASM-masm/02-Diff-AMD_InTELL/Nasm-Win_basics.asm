@@ -1,10 +1,10 @@
-; nasm syntax used from the linux AMD syscall funcions (1==exit, 10 == \n, 60 ==exit) etc.
+; nasm syntax used from the linux AMD syscall funcions (1==Null, 10 ==\n, 60==exit) etc.
 ; This will stil build with gcc and nasm but will not run on INTELL CPU as instructed
 ; We must use the i386 intell syntax and not use the syscall codes!
 
 section .data                               ; .data is used to store our variables and string values
 
-    hello db 'Hello world!', 0              ; Null-terminated string (we reset with the 0 or end) - var data-bytes 'string' exit
+    hello db 'Hello world!', 10, 0          ; Null-terminated string (we reset with the 0 or end) - var data-bytes 'string' exit
 
 section .text
 
