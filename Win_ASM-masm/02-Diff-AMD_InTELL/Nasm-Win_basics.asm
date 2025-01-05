@@ -1,4 +1,6 @@
-; masm course
+; nasm syntax used from the linux AMD syscall funcions (1==exit, 10 == \n, 60 ==exit) etc.
+; This will stil build with gcc and nasm but will not run on INTELL CPU as instructed
+; We must use the i386 intell syntax and not use the syscall codes!
 
 section .data                               ; .data is used to store our variables and string values
 
@@ -13,11 +15,13 @@ main:
 
     ; Write message to stdout (file descriptor 1)
 
+    ;sub     rsp, 28h           ; even calling and reserving the shadow space with AMD WILL NOT WORK!!!!!
     mov     rax, 1              ; syscall number for sys_write (1)
     mov     rdi, 1              ; file descriptor 1 (stdout)
     mov     rsi, hello          ; point to the string to write (our variable)
     mov     rdx, 12             ; length of our string (starting at 1 NOT 0)
     syscall                     ; Invoke the system call 
+    ;add     rsp, 28h
 
     ; exit the program   
 
